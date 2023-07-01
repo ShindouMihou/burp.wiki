@@ -65,7 +65,17 @@ Arguments can also have functions, which can also have functions as their own ar
 [burp: Function(burp: Function2(arguments2), arguments)]
 ```
 
-You can then use these functions to create configuration properties such as in the above example. You can view the list of available functions through the wiki page [`Burpy Functions`]().
+You can also save the result of the function to be used further down the code by adding `AS key` at the end, for example:
+```
+[burp: Function(arguments)] AS something
+```
+
+You can then refer to it using the `Use` function such as in the example:
+```
+[burp: Use(something)]
+```
+
+You can then use these functions to create configuration properties such as in the above example. You can view the list of available functions through the wiki page [`Burpy Functions`](Burpy-Functions).
 
 ## Includes
 
