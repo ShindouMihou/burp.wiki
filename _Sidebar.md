@@ -16,4 +16,4 @@ You may want to read a specific part of configuring a Burp file:
 #
 
 You can also read the list of available functions of Burp:
-- [**Burpy Functions**](Burpy-Functions
+- [**Burpy Functions**](Burpy-Functions)
