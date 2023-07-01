@@ -1,22 +1,27 @@
 # Adding the remote server
+To add a remote server to the Burp CLI and save the credentials locally, follow these steps:
 
-Once you have the CLI installed on your development environment, and have the Agent installed on the server, you can save the credentials locally (with encryption) 
-using the Burp CLI by running the following command:
-```shell
-burp login
-```
+1. Make sure you have the Burp CLI installed on your development environment and the Burp Agent installed on the server.
 
-It should prompt you for information such as `encryption key`, `server name`, `server address`, `secret token` and `signature`, you should fill it up and remember to always 
-have a memory of what the encryption key and server name is, as both will be needed for Burp to fetch the credentials later on. The `secret` and `signature` should've been 
-what you've set on the server, but this time, the `secret` should not be hashed.
+2. Run the following command in the CLI:
+   ```shell
+   burp login
+   ```
 
-To ensure that communications between the agent and the cli are encrypted, HTTPS is required. If you do not have an SSL certificate, then Burp should automatically generate 
-its own self-signed certificates. Remember to add `https://` to your `server address` though, otherwise the CLI will reject.
+3. You will be prompted to provide the following information:
+   - Encryption key: Enter a strong encryption key. Remember to keep this key safe as you will need it to fetch the credentials later.
+   - Server name: Provide a name for the server you are adding.
+   - Server address: Enter the address of the server. Make sure to include `https://` at the beginning of the address if you have an SSL certificate. Otherwise, Burp will automatically generate self-signed certificates.
+   - Secret token: Enter the secret token you set on the server. Note that the secret token should not be hashed.
+   - Signature: Provide the signature you set on the server.
 
-Once you've filled everything, you should be ready to go.
+4. Once you have filled in all the information, the credentials will be saved locally with encryption.
 
-# Removing the remote server
-You can also remove an existing server from the command-line tool by using the following command:
+# Removing a remote server
+To remove an existing server from the command-line tool, use the following command:
 ```shell
 burp logout [server_name]
 ```
+Replace `[server_name]` with the name of the server you want to remove.
+
+Remember to keep track of the encryption key and server name you used during the login process, as they will be needed to fetch the credentials later on.
