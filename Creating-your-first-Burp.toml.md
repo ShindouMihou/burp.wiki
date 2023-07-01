@@ -154,62 +154,81 @@ Please note that additional properties can be included in the `dependencies` sec
 ##
 ### Container Properties
 
-In addition to the two properties, Burp supports the following properties (this works on both `service` and `dependencies`):
-1. `hostname` sets the hostname of the container.
-2. `user` sets the user of the container (unknown, but it's there), [`Docker documentations`](https://docs.docker.com/engine/reference/commandline/run/#options)
-3. `working_directory` sets the working directory inside the container.
-4. `command` sets the arguments of the container [`read more`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)
-5. `entrypoint` sets the entrypoint of the container. [`read more`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)
-6. `ports` exposes the ports of the container, this is an array of `array of numbers in strings` (e.g. `[["1111","1111"],["2222","2222"]]`)
-7. `volumes` sets the volumes of the container, read more about this in [`Container Volumes`](#volumes).
-8. `limits` sets the resource limits of the container, read more about this in [`Resource Limits`](#resource-limits).
-9. `restart-policy` sets the restart policy of the container, read more about this in [`Restart Policy`](#restart-policy)
-10. `networks` sets the networks that this container will be connected to, if it doesn't exist then it will create it. (e.g. `["mongo"]`)
-11. `dns` sets the DNS of the container, e.g. `["1.1.1.1"]`)
-12. `environment` sets the environment variables of the container, an example seen above.
-13. `override` whether to override the container if it already exists.
+Burp supports the following properties for both `service` and `dependencies`:
+
+1. `hostname`: Sets the hostname of the container.
+
+2. `user`: Sets the user within the container. For more information, refer to the [`Docker documentation`](https://docs.docker.com/engine/reference/commandline/run/#options).
+
+3. `working_directory`: Sets the working directory inside the container.
+
+4. `command`: Sets the arguments of the container. Learn more about it [`here`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile).
+
+5. `entrypoint`: Sets the entrypoint of the container. Read more about it [`here`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile).
+
+6. `ports`: Exposes the ports of the container. This is an array of arrays of numbers represented as strings. For example: `[["1111","1111"],["2222","2222"]]`.
+
+7. `volumes`: Sets the volumes of the container. Read more about it in the section on [`Container Volumes`](#volumes).
+
+8. `limits`: Sets the resource limits of the container. Read more about it in the section on [`Resource Limits`](#resource-limits).
+
+9. `restart-policy`: Sets the restart policy of the container. Read more about it in the section on [`Restart Policy`](#restart-policy).
+
+10. `networks`: Sets the networks that the container will be connected to. If the network does not exist, it will be created. For example: `["mongo"]`.
+
+11. `dns`: Sets the DNS of the container. For example: `["1.1.1.1"]`.
+
+12. `environment`: Sets the environment variables of the container. This is the same as the example mentioned above.
+
+13. `override`: Specifies whether to override the container if it already exists.
 
 ##
-#### Volumes
+#### Container Volumes
 
-You can add volumes to a container by adding a `volumes` property, this array accepts items that are of the type:
+You can add volumes to a container by including a `volumes` property. This property accepts an array of items with the following structure:
+
 ```go
 type ContainerVolume struct {
-	Type     string `toml:"type"
-	Source   string `toml:"source"
-	Target   string `toml:"target"
-	ReadOnly bool   `toml:"readonly"
+	Type     string `toml:"type"`
+	Source   string `toml:"source"`
+	Target   string `toml:"target"`
+	ReadOnly bool   `toml:"readonly"`
 }
 ```
 
-An example of it would be:
+Here's an example:
+
 ```toml
 volumes = [
     { type = "volume", source = "primrose_data", target = "/data/db" }
 ]
 ```
 
-There are two supported types of volume binding in Burp:
-1. `bind`: binds a host location (the remote server) to a location in the container.
-2. `volume` binds a Docker volume to a specific target location in the container.
+Burp supports two types of volume binding:
 
-You can make also set `readonly` to `true` to make the container be able to read the files, but not write to it.
+1. `bind`: Binds a host location (on the remote server) to a location within the container.
+
+2. `volume`: Binds a Docker volume to a specific target location within the container.
+
+You can also set `readonly` to `true` to allow the container to read the files but not write to them.
 
 ##
 #### Resource Limits
 
-Burp supports adding specific resource limits to the container, this can be done by adding a `limits` property with the following structure:
+Burp allows you to set specific resource limits for a container. To do this, you can include a `limits` property with the following structure:
+
 ```go
 type ContainerResourceLimits struct {
-	CPUs       float32?          `toml:"cpus"
-	Memory     size?             `toml:"memory"
-	SwapMemory size?             `toml:"swap_memory"
+    CPUs       float32?  `toml:"cpus"`
+    Memory     size?     `toml:"memory"`
+    SwapMemory size?     `toml:"swap_memory"`
 }
 ```
 
-A `size` is either the amount of memory to allocate to the container (in bytes or by writing `[number] Kb`). Meanwhile, `CPUs` dictate how much available CPU resources a container should use. In Docker, this is also called [`cpus`](https://docs.docker.com/config/containers/resource_constraints/#configure-the-default-cfs-scheduler).
+The `size` parameter represents the amount of memory to allocate to the container, specified in bytes or using the format `[number] Kb`. The `CPUs` property specifies the amount of available CPU resources the container should use. In Docker, this is referred to as [`cpus`](https://docs.docker.com/config/containers/resource_constraints/#configure-the-default-cfs-scheduler).
 
-An example of this would be:
+Here's an example of using resource limits:
+
 ```toml
 limits = { cpus = 1.5, memory = "1 Gb", swap_memory = "1 Gb" }
 ```
@@ -217,19 +236,23 @@ limits = { cpus = 1.5, memory = "1 Gb", swap_memory = "1 Gb" }
 ##
 #### Restart Policy
 
-Burp also supports a vital policy named `restart policy` which dicates how a container should behave when it crashes, and related. You can set this by adding a `restart_policy` property which accepts a structure such as this:
+Burp supports a restart policy that defines how a container should behave when it crashes or encounters an error. You can set the restart policy by including a `restart_policy` property, which has the following structure:
 
 ```go
 type ContainerRestartPolicy struct {
-	Name              string `toml:"name"
-	MaximumRetryCount int    `toml:"maximum_retry_count"
+    Name              string `toml:"name"`
+    MaximumRetryCount int    `toml:"maximum_retry_count"`
 }
 ```
 
-The `name` refers to the policy being used, this is:
-1. `no`: default, do not automatically restart the container. Do not set a `restart policy` if you are using this.
-2. `on-failure`: Restarts the container if it exists due to an error, this can also contain a `maximum_retry_count` which indicates how many retries before it stops restarting.
-3. `always`: Restarts the container always if it stops, unless it is stopped manually.
-4. `unless-stopped`: Similar to `always`, but it is not restarted even after the Docker daemon restarts.
+The `name` property specifies the restart policy to be used, which can have the following values:
 
-You can read more about this in [`Starting Container Automatically`](https://docs.docker.com/config/containers/start-containers-automatically/)
+1. `no`: This is the default value, indicating that the container should not automatically restart. If you want to use this policy, do not specify a `restart_policy` property.
+
+2. `on-failure`: This restarts the container if it exits due to an error. You can also specify a `maximum_retry_count`, which indicates the maximum number of times the container should be restarted before it stops attempting to restart.
+
+3. `always`: This restarts the container whenever it stops, unless it is stopped manually.
+
+4. `unless-stopped`: This restarts the container in the same way as the `always` policy, but it will not be restarted even after the Docker daemon restarts.
+
+You can find more information about restart policies in the Docker documentation on [`Starting Containers Automatically`](https://docs.docker.com/config/containers/start-containers-automatically/).
