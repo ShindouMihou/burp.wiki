@@ -15,7 +15,7 @@ Here are all the available functions that you can use with Burp.
 | Store   | key (string), value (string)        | Stores a value to the heap                      |
 | Use     | key (string)                        | Gets a value stored in the heap                  |
 
-Examples:
+# Examples
 1. `[burp: Concat(hello, ,world, ,universe)]`: `hello world universe` (empty argument means space).
 2. `[burp: Env(GOPATH)]`: `$HOME/.go`
 3. `[burp: Hash(hello world)]`: `$argon2id$v=19$m=16,t=2,p=1$ZXRzdGVzdGVzdGV0$7E/Ari559oW6qWvyGPBNZQ`
@@ -27,8 +27,9 @@ Examples:
 9. `[burp: Store(hello, world)]`: `` (no result for this)
 10. `[burp: Use(hello)]`: `world` (based on the previous function)
 
+# Evaluate
 You can test all of the functions by using the `eval` command in the command-line tool:
 ```shell
-$ burp eval "[burp: Add(1,1,2)"]
+$ burp eval "[burp: Add(1,1,2)]"
 12
 ```
