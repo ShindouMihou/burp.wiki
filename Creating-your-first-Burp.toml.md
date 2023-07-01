@@ -99,6 +99,7 @@ A dependency must have the following properties for it to be considered proper:
 
 Make sure that the `dependencies.name` doesn't conflict with other existing containers (Burp prepends `burp.` to avoid non-Burp deployed containers) as Burp will forcibly override the container by default unless you have `dependencies.override` as `false`.
 
+##
 ### Container Properties
 
 In addition to the two properties, Burp supports the following properties (this works on both `service` and `dependencies`):
@@ -116,6 +117,7 @@ In addition to the two properties, Burp supports the following properties (this 
 12. `environment` sets the environment variables of the container, an example seen above.
 13. `override` whether to override the container if it already exists.
 
+##
 #### Container Volumes
 
 You can add volumes to a container by adding a `volumes` property, this array accepts items that are of the type:
@@ -141,4 +143,22 @@ There are two supported types of volume binding in Burp:
 
 You can make also set `readonly` to `true` to make the container be able to read the files, but not write to it.
 
+##
+#### Resource Limits
+
+Burp supports adding specific resource limits to the container, this can be done by adding a `limits` property with the following structure:
+```go
+type ContainerResourceLimits struct {
+	CPUs       float32?          `toml:"cpus"
+	Memory     size?             `toml:"memory"
+	SwapMemory size?             `toml:"swap_memory"
+}
+```
+
+A `size` is either the amount of memory to allocate to the container (in bytes or by writing `[number] Kb`). Meanwhile, `CPUs` dictate how much available CPU resources a container should use. In Docker, this is also called [`cpus`](https://docs.docker.com/config/containers/resource_constraints/#configure-the-default-cfs-scheduler).
+
+An example of this would be:
+```toml
+limits = { cpus = 1.5, memory = "1 Gb", swap_memory = "1 Gb" }
+```
 
