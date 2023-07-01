@@ -6,7 +6,7 @@ To get started with Burp, we recommend reading the following in chronological:
 
 #
 
-You may want to read:
+You may want to read a specific part of configuring a Burp file:
 - [**Environment Files**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#environment-files)
 - [**Functions**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#functions)
 - [**Includes**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#includes)
