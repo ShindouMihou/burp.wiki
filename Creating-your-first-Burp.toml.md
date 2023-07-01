@@ -1,0 +1,117 @@
+# Knowing the Burp.toml
+
+Burp uses an application-specific configuration file to understand how it will deploy the application, this configuration will include, but is not limited to, the Git repository link of the application, the name of the application, and the build directory of the application. This TOML file will dictate how the application will be deployed and what other dependencies (third-party services) it will also deploy on the remote server.
+
+## Your first application
+
+```toml
+[service]
+name = "burp"
+build = "/"
+repository = "https://github.com/ShindouMihou/burp"
+```
+
+To have Burp be able to deploy your application, its configuration (`burp.toml`) must have the following properties:
+- `service.name`
+- `service.build`
+- `service.repository`
+
+Read more about the different properties you can configure to the application in: [`Container Properties`](#container-properties).
+
+## Environment Files
+
+```toml
+[environment]
+baseline = ".env"
+override = false
+server-side = false
+```
+
+Most applications tend to have their own configuration, usually in the form of a `.env` file, Burp supports including such configuration using the `environment` properties. It uses a `baseline` (which is the template file, either a `.env.example` or a `.env` file) file, but there are two ways that Burp does this:
+1. Client-side (from the development environment)
+2. Server-side (from the server to deploy the application)
+
+Generally, when you have an application that requires the deployer to configure the `.env` file in their own development environment, it is recommended to do this via `client-side` which means that **Burp will send the baseline file from the client to the server**.
+
+If you have the `.env` file already configured in some location of the server (and have the location mapped to Burp's container), then you can set `server-side` enabled, or if you want Burp to use environment variables that are on the server (mapped to Burp's container as well) or even that you want Burp to configure it using its own Burpy functions (which we'll get through later), you can have set `server-side` to `true`.
+
+The primary difference between `server-side` and `client-side` is that:
+1. Server-side will use the Git repository's baseline file (the file that you configured as the baseline, usually a `.env.example`).
+2. Client-side will copy the development environment (where the CLI is used)'s baseline file to the remote server.
+
+When you want to use either one:
+1. You want to use `server-side` when you want an automatically generated configuration file (with the help of Burpy functions) and do not need the deployer's configuration.
+2. You want to use `client-side` when you want the deployer to configure properties of the configuration file beforehand.
+
+## Functions
+
+```toml
+[dependencies.environment]
+MONGO_INITDB_ROOT_USERNAME="root"
+MONGO_INITDB_ROOT_PASSWORD="[burp: Random(256) AS mongo.password]"
+
+[environment.replacements]
+MONGO_URI="mongodb://root:[burp: Use(mongo.password)]@172.17.0.1:2732"
+SIGNING_KEY="[burp: Random(256)]"
+```
+
+Burp can help you generate hashes, randomized strings, and even do mathematics using its own Burpy functions. You can use these functions by following the syntax:
+```
+[burp: Function(arguments)]
+```
+
+Arguments can also have functions, which can also have functions as their own arguments. Although, when writing a function as an argument, you do not need to include the brackets (`[]`) and instead write them such as:
+```
+[burp: Function(burp: Function2(arguments2), arguments)]
+```
+
+You can then use these functions to create configuration properties such as in the above example. You can view the list of available functions through the wiki page [`Burpy Functions`]().
+
+## Dependencies
+
+```toml
+[[dependencies]]
+name = "primrose-mongo"
+image = "mongo"
+ports = [["2732","27017"]]
+restart_policy = { name = "always" }
+networks = ["mongo"]
+volumes = [
+    { type = "volume", source = "primrose_data", target = "/data/db" }
+]
+
+[dependencies.environment]
+MONGO_INITDB_ROOT_USERNAME="root"
+MONGO_INITDB_ROOT_PASSWORD="[burp: Random(256) AS mongo.password]"
+
+[[dependencies]]
+name = "primrose-cache"
+image = "redis"
+ports = [["2733","6379"]]
+restart_policy = { name = "always" }
+```
+
+You can spawn third-party services using the `dependencies` property in Burp. Unlike the `service` property, it does not support building them from a Git repository and supports more than one of itself, additionally, it does not support using a `.env` file but rather has to be configured from the TOML file itself.
+
+A dependency must have the following properties for it to be considered proper:
+1. `dependencies.name`
+2. `dependencies.image`
+
+Make sure that the `dependencies.name` doesn't conflict with other existing containers (Burp prepends `burp.` to avoid non-Burp deployed containers) as Burp will forcibly override the container by default unless you have `dependencies.override` as `false`.
+
+### Container Properties
+
+In addition to the two properties, Burp supports the following properties (this works on both `service` and `dependencies`):
+1. `hostname` sets the hostname of the container.
+2. `user` sets the user of the container (unknown, but it's there), [`Docker documentations`](https://docs.docker.com/engine/reference/commandline/run/#options)
+3. `working_directory` sets the working directory inside the container.
+4. `command` sets the arguments of the container [`read more`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)
+5. `entrypoint` sets the entrypoint of the container. [`read more`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)
+6. `ports` exposes the ports of the container, this is an array of `array of numbers in strings` (e.g. `[["1111","1111"],["2222","2222"]]`)
+7. `volumes` sets the volumes of the container, read more about this in [`Container Volumes`](#container-volumes).
+8. `limits` sets the resource limits of the container, read more about this in [`Resource Limits`](#resource-limits).
+9. `restart-policy` sets the restart policy of the container, read more about this in [`Restart Policy`](#restart-policy)
+10. `networks` sets the networks that this container will be connected to, if it doesn't exist then it will create it. (e.g. `["mongo"]`)
+11. `dns` sets the DNS of the container, e.g. `["1.1.1.1"]`)
+12. `environment` sets the environment variables of the container, an example seen above.
+13. `override` whether to override the container if it already exists.
