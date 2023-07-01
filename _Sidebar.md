@@ -12,3 +12,8 @@ You may want to read a specific part of configuring a Burp file:
 - [**Includes**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#includes)
 - [**Dependencies**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#dependencies)
 - [**Container Properties**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#container-properties)
+
+#
+
+You can also read the list of available functions of Burp:
+- [**Burpy Functions**](Burpy-Functions
