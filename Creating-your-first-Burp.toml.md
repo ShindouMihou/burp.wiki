@@ -67,6 +67,29 @@ Arguments can also have functions, which can also have functions as their own ar
 
 You can then use these functions to create configuration properties such as in the above example. You can view the list of available functions through the wiki page [`Burpy Functions`]().
 
+## Includes
+
+Burp supports transferring files from the development environment to the remote server, this is done through an `includes` property at the top-level (not in `service` nor `dependencies`, but at the top-level). This takes a `source` and a `target` which dictates where it will be stored inside the Burp container.
+
+All included files will be stored at a specific location in the Burp agent container, this is the reason why when deploying Burp, it binds the `$HOME/.burpy/` to `/root/.burpy` which is where it stores files such as temporary build files and included files.
+
+In particular, Burp saves all included files in `.burpy/home/$target`. For example, when you want to include another configuration property such as `git.toml` and you set the target to `data/git.toml` then it will save it under `.burpy/home/data/git.toml`. You can then bind that location to the container using `$HOME/.burpy/home/data/git.toml`.
+
+An example of this is:
+```toml
+includes = [
+    { source = "data/git.toml", target = "data/git.toml" },
+    { source = "data/docker.toml", target = "data/docker.toml" },
+]
+```
+
+In addition, you can also make it so that the included files are required by adding a `required` property such as:
+```toml
+includes = [
+    { source = "data/git.toml", target = "data/git.toml", required = true },
+]
+```
+
 ## Dependencies
 
 ```toml
