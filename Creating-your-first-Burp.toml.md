@@ -131,13 +131,25 @@ ports = [["2733","6379"]]
 restart_policy = { name = "always" }
 ```
 
-You can spawn third-party services using the `dependencies` property in Burp. Unlike the `service` property, it does not support building them from a Git repository and supports more than one of itself, additionally, it does not support using a `.env` file but rather has to be configured from the TOML file itself.
+Burp allows you to spawn third-party services using the `dependencies` property. Unlike the `service` property, `dependencies` does not support building services from a Git repository. It also supports multiple dependencies and does not use a `.env` file for configuration; instead, the configuration needs to be specified directly in the TOML file.
 
-A dependency must have the following properties for it to be considered proper:
-1. `dependencies.name`
-2. `dependencies.image`
+To define a proper dependency, you must include the following properties:
 
-Make sure that the `dependencies.name` doesn't conflict with other existing containers (Burp prepends `burp.` to avoid non-Burp deployed containers) as Burp will forcibly override the container by default unless you have `dependencies.override` as `false`.
+1. `dependencies.name`: This specifies the name of the dependency. It's important to ensure that the name does not conflict with any existing containers. Burp automatically prepends `burp.` to the name to avoid conflicts with non-Burp deployed containers. By default, Burp forcibly overrides the container with the same name unless you explicitly set `dependencies.override` to `false`.
+
+2. `dependencies.image`: This property specifies the image to be used for the dependency. It defines the base image of the third-party service.
+
+Here's an example of a proper dependency definition:
+
+```toml
+[dependencies]
+name = "my-dependency"
+image = "my-dependency-image"
+```
+
+In this example, `my-dependency` is the name of the dependency, and `my-dependency-image` is the image to be used.
+
+Please note that additional properties can be included in the `dependencies` section to further configure the service as required by the specific third-party service you are using.
 
 ##
 ### Container Properties
