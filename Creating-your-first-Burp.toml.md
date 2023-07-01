@@ -82,13 +82,14 @@ You can leverage these functions to create configuration properties, as demonstr
 
 ## Includes
 
-Burp supports transferring files from the development environment to the remote server, this is done through an `includes` property at the top-level (not in `service` nor `dependencies`, but at the top-level). This takes a `source` and a `target` which dictates where it will be stored inside the Burp container.
+Burp allows the transfer of files from the development environment to the remote server through the `includes` property at the top-level of the configuration (not within `service` or `dependencies`). This property requires a `source` and a `target` parameter to specify the location of the file inside the Burp container.
 
-All included files will be stored at a specific location in the Burp agent container, this is the reason why when deploying Burp, it binds the `$HOME/.burpy/` to `/root/.burpy` which is where it stores files such as temporary build files and included files.
+All included files are stored in a specific location within the Burp agent container. During Burp deployment, it binds `$HOME/.burpy/` to `/root/.burpy`, which is where files like temporary build files and included files are stored.
 
-In particular, Burp saves all included files in `.burpy/home/$target`. For example, when you want to include another configuration property such as `git.toml` and you set the target to `data/git.toml` then it will save it under `.burpy/home/data/git.toml`. You can then bind that location to the container using `$HOME/.burpy/home/data/git.toml`.
+Specifically, Burp saves all included files in `.burpy/home/$target`. For example, if you want to include a configuration file called `git.toml` and set the target as `data/git.toml`, it will be saved under `.burpy/home/data/git.toml`. You can then bind this location to the container using `$HOME/.burpy/home/data/git.toml`.
 
-An example of this is:
+Here's an example:
+
 ```toml
 includes = [
     { source = "data/git.toml", target = "data/git.toml" },
@@ -96,12 +97,15 @@ includes = [
 ]
 ```
 
-In addition, you can also make it so that the included files are required by adding a `required` property such as:
+Additionally, you can specify that the included files are required by adding the `required` property:
+
 ```toml
 includes = [
     { source = "data/git.toml", target = "data/git.toml", required = true },
 ]
 ```
+
+This ensures that the specified files must be included, and if any of them are missing, Burp will raise an error.
 
 ## Dependencies
 
