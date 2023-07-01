@@ -123,10 +123,10 @@ In addition to the two properties, Burp supports the following properties (this 
 You can add volumes to a container by adding a `volumes` property, this array accepts items that are of the type:
 ```go
 type ContainerVolume struct {
-	Type     string `toml:"type" json:"type"`
-	Source   string `toml:"source" json:"source"`
-	Target   string `toml:"target" json:"target"`
-	ReadOnly bool   `toml:"readonly,omitempty" json:"readonly,omitempty"`
+	Type     string `toml:"type"
+	Source   string `toml:"source"
+	Target   string `toml:"target"
+	ReadOnly bool   `toml:"readonly"
 }
 ```
 
@@ -162,3 +162,22 @@ An example of this would be:
 limits = { cpus = 1.5, memory = "1 Gb", swap_memory = "1 Gb" }
 ```
 
+##
+#### Restart Policy
+
+Burp also supports a vital policy named `restart policy` which dicates how a container should behave when it crashes, and related. You can set this by adding a `restart_policy` property which accepts a structure such as this:
+
+```go
+type ContainerRestartPolicy struct {
+	Name              string `toml:"name"
+	MaximumRetryCount int    `toml:"maximum_retry_count"
+}
+```
+
+The `name` refers to the policy being used, this is:
+1. `no`: default, do not automatically restart the container. Do not set a `restart policy` if you are using this.
+2. `on-failure`: Restarts the container if it exists due to an error, this can also contain a `maximum_retry_count` which indicates how many retries before it stops restarting.
+3. `always`: Restarts the container always if it stops, unless it is stopped manually.
+4. `unless-stopped`: Similar to `always`, but it is not restarted even after the Docker daemon restarts.
+
+You can read more about this in [`Starting Container Automatically`](https://docs.docker.com/config/containers/start-containers-automatically/)
