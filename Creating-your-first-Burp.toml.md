@@ -8,13 +8,18 @@ Burp uses an application-specific configuration file to understand how it will d
 [service]
 name = "burp"
 build = "/"
-repository = "https://github.com/ShindouMihou/burp"
+repository = { link = "https://github.com/ShindouMihou/burp" }
 ```
 
 To have Burp be able to deploy your application, its configuration (`burp.toml`) must have the following properties:
 - `service.name`
 - `service.build`
 - `service.repository`
+
+To make the service build from a specific repository, simply add `branch` property  to the `repository` property. For example:
+```toml
+repository = { link = "https://github.com/ShindouMihou/burp", branch = "feat/cool-feature" }
+```
 
 Read more about the different properties you can configure to the application in: [`Container Properties`](#container-properties).
 
