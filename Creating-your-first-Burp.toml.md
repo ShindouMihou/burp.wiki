@@ -27,21 +27,21 @@ override = false
 server-side = false
 ```
 
-Most applications tend to have their own configuration, usually in the form of a `.env` file, Burp supports including such configuration using the `environment` properties. It uses a `baseline` (which is the template file, either a `.env.example` or a `.env` file) file, but there are two ways that Burp does this:
-1. Client-side (from the development environment)
-2. Server-side (from the server to deploy the application)
+The `environment` properties in Burp allow applications to have their own configuration using a `.env` file. This file serves as a template, which can be either a `.env.example` or a `.env` file. Burp provides two ways to handle this configuration:
 
-Generally, when you have an application that requires the deployer to configure the `.env` file in their own development environment, it is recommended to do this via `client-side` which means that **Burp will send the baseline file from the client to the server**.
+1. **Client-side**: In this approach, Burp sends the baseline file from the client to the server. It is recommended when the application requires the deployer to configure the `.env` file in their development environment.
 
-If you have the `.env` file already configured in some location of the server (and have the location mapped to Burp's container), then you can set `server-side` enabled, or if you want Burp to use environment variables that are on the server (mapped to Burp's container as well) or even that you want Burp to configure it using its own Burpy functions (which we'll get through later), you can have set `server-side` to `true`.
+2. **Server-side**: If the `.env` file is already configured on the server and mapped to Burp's container, you can enable the `server-side` option. This allows Burp to use the existing file or environment variables on the server for configuration. Alternatively, Burp can also configure the file using its own Burpy functions, which will be discussed later.
 
-The primary difference between `server-side` and `client-side` is that:
-1. Server-side will use the Git repository's baseline file (the file that you configured as the baseline, usually a `.env.example`).
-2. Client-side will copy the development environment (where the CLI is used)'s baseline file to the remote server.
+The main difference between `server-side` and `client-side` is:
 
-When you want to use either one:
-1. You want to use `server-side` when you want an automatically generated configuration file (with the help of Burpy functions) and do not need the deployer's configuration.
-2. You want to use `client-side` when you want the deployer to configure properties of the configuration file beforehand.
+- **Server-side**: Uses the Git repository's baseline file (usually a `.env.example`) for configuration.
+- **Client-side**: Copies the baseline file from the development environment (where the CLI is used) to the remote server.
+
+You should choose the appropriate approach based on your requirements:
+
+- Use `server-side` when you prefer an automatically generated configuration file using Burpy functions and do not need the deployer's configuration.
+- Use `client-side` when you want the deployer to configure the properties of the configuration file in advance.
 
 ## Functions
 
