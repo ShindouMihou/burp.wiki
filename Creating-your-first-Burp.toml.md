@@ -54,28 +54,31 @@ MONGO_INITDB_ROOT_PASSWORD="[burp: Random(256) AS mongo.password]"
 MONGO_URI="mongodb://root:[burp: Use(mongo.password)]@172.17.0.1:2732"
 SIGNING_KEY="[burp: Random(256)]"
 ```
+Burp provides a variety of Burpy functions that can generate hashes, randomized strings, perform mathematics, and more. You can utilize these functions using the following syntax:
 
-Burp can help you generate hashes, randomized strings, and even do mathematics using its own Burpy functions. You can use these functions by following the syntax:
 ```
 [burp: Function(arguments)]
 ```
 
-Arguments can also have functions, which can also have functions as their own arguments. Although, when writing a function as an argument, you do not need to include the brackets (`[]`) and instead write them such as:
+Arguments can also include functions, which in turn can have their own arguments. When using a function as an argument, you don't need to include the brackets (`[]`). Here's an example:
+
 ```
 [burp: Function(burp: Function2(arguments2), arguments)]
 ```
 
-You can also save the result of the function to be used further down the code by adding `AS key` at the end, for example:
+To store the result of a function for later use, you can add `AS key` at the end, like this:
+
 ```
 [burp: Function(arguments)] AS something
 ```
 
-You can then refer to it using the `Use` function such as in the example:
+Later on, you can refer to it using the `Use` function. Here's an example:
+
 ```
 [burp: Use(something)]
 ```
 
-You can then use these functions to create configuration properties such as in the above example. You can view the list of available functions through the wiki page [`Burpy Functions`](Burpy-Functions).
+You can leverage these functions to create configuration properties, as demonstrated in the example above. For a comprehensive list of available functions, you can refer to the `Burpy Functions` wiki page [here](Burpy-Functions).
 
 ## Includes
 
