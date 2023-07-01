@@ -115,3 +115,30 @@ In addition to the two properties, Burp supports the following properties (this 
 11. `dns` sets the DNS of the container, e.g. `["1.1.1.1"]`)
 12. `environment` sets the environment variables of the container, an example seen above.
 13. `override` whether to override the container if it already exists.
+
+#### Container Volumes
+
+You can add volumes to a container by adding a `volumes` property, this array accepts items that are of the type:
+```go
+type ContainerVolume struct {
+	Type     string `toml:"type" json:"type"`
+	Source   string `toml:"source" json:"source"`
+	Target   string `toml:"target" json:"target"`
+	ReadOnly bool   `toml:"readonly,omitempty" json:"readonly,omitempty"`
+}
+```
+
+An example of it would be:
+```toml
+volumes = [
+    { type = "volume", source = "primrose_data", target = "/data/db" }
+]
+```
+
+There are two supported types of volume binding in Burp:
+1. `bind`: binds a host location (the remote server) to a location in the container.
+2. `volume` binds a Docker volume to a specific target location in the container.
+
+You can make also set `readonly` to `true` to make the container be able to read the files, but not write to it.
+
+
