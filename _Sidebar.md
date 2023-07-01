@@ -7,8 +7,8 @@ To get started with Burp, we recommend reading the following in chronological:
 #
 
 You may want to read:
-- [`Environment Files`](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#environment-files)
-- [`Functions`](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#functions)
-- [`Includes`](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#includes)
-- [`Dependencies`](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#dependencies)
-- [`Container Properties`](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#container-properties)
+- [**Environment Files**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#environment-files)
+- [**Functions**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#functions)
+- [**Includes**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#includes)
+- [**Dependencies**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#dependencies)
+- [**Container Properties**](https://github.com/ShindouMihou/burp/wiki/Creating-your-first-Burp.toml#container-properties)
