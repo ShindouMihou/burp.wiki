@@ -109,7 +109,7 @@ In addition to the two properties, Burp supports the following properties (this 
 4. `command` sets the arguments of the container [`read more`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)
 5. `entrypoint` sets the entrypoint of the container. [`read more`](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)
 6. `ports` exposes the ports of the container, this is an array of `array of numbers in strings` (e.g. `[["1111","1111"],["2222","2222"]]`)
-7. `volumes` sets the volumes of the container, read more about this in [`Container Volumes`](#container-volumes).
+7. `volumes` sets the volumes of the container, read more about this in [`Container Volumes`](#volumes).
 8. `limits` sets the resource limits of the container, read more about this in [`Resource Limits`](#resource-limits).
 9. `restart-policy` sets the restart policy of the container, read more about this in [`Restart Policy`](#restart-policy)
 10. `networks` sets the networks that this container will be connected to, if it doesn't exist then it will create it. (e.g. `["mongo"]`)
@@ -118,7 +118,7 @@ In addition to the two properties, Burp supports the following properties (this 
 13. `override` whether to override the container if it already exists.
 
 ##
-#### Container Volumes
+#### Volumes
 
 You can add volumes to a container by adding a `volumes` property, this array accepts items that are of the type:
 ```go
